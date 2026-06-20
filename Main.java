@@ -1,23 +1,33 @@
-import java.util.ArrayList;
-import java.util.List;
-
 public class Main {
 
     public static void main(String[] args) {
 
-        List<Product> products = new ArrayList<>();
+        Product[] products = {
+            new Product(101, "Laptop", "Electronics"),
+            new Product(102, "Mobile", "Electronics"),
+            new Product(103, "Shoes", "Fashion"),
+            new Product(104, "Watch", "Accessories"),
+            new Product(105, "Book", "Education")
+        };
 
-        products.add(new Product("Laptop", "Electronics"));
-        products.add(new Product("Mobile", "Electronics"));
-        products.add(new Product("Shoes", "Fashion"));
-        products.add(new Product("Tshirt", "Fashion"));
+        System.out.println("----- Linear Search -----");
 
-        Search search1 = SearchFactory.getSearch("name");
-        search1.search(products, "Laptop");
+        Product result1 = Search.linearSearch(products, 103);
 
-        System.out.println();
+        if (result1 != null) {
+            result1.display();
+        } else {
+            System.out.println("Product not found");
+        }
 
-        Search search2 = SearchFactory.getSearch("category");
-        search2.search(products, "Fashion");
+        System.out.println("\n----- Binary Search -----");
+
+        Product result2 = Search.binarySearch(products, 104);
+
+        if (result2 != null) {
+            result2.display();
+        } else {
+            System.out.println("Product not found");
+        }
     }
 }

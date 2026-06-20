@@ -1,17 +1,19 @@
 public class Product {
-    private String name;
-    private String category;
+    int productId;
+    String productName;
+    String category;
 
-    public Product(String name, String category) {
-        this.name = name;
+    public Product(int productId, String productName, String category) {
+        this.productId = productId;
+        this.productName = productName;
         this.category = category;
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public String getCategory() {
-        return category;
+    public void display() {
+        System.out.println(
+            "ID: " + productId +
+            ", Name: " + productName +
+            ", Category: " + category
+        );
     }
 }
